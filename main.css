@@ -1,0 +1,253 @@
+/* ============================= */
+/*        AeroSwift Lyrics       */
+/* ============================= */
+
+/* ===== Animated Background ===== */
+
+body {
+    margin: 0;
+    padding: 30px;
+    min-height: 100vh;
+
+    background: linear-gradient(-45deg,
+            #0f172a,
+            #1e293b,
+            #312e81,
+            #0f172a);
+
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+
+    overflow-x: hidden;
+}
+
+/* ===== Background Animation ===== */
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== Floating Glow Effects ===== */
+
+body::before,
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    filter: blur(80px);
+
+    z-index: -1;
+
+    animation: float 8s infinite ease-in-out;
+}
+
+body::before {
+    background: #3b82f6;
+
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+    background: #8b5cf6;
+
+    bottom: -100px;
+    right: -100px;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(30px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* ===== Title ===== */
+
+h1 {
+    font-size: 4rem;
+
+    margin-bottom: 10px;
+
+    animation: titleGlow 2s infinite alternate;
+
+    transition: 0.4s;
+}
+
+h1:hover {
+    transform: scale(1.05);
+}
+
+@keyframes titleGlow {
+    from {
+        text-shadow:
+            0 0 10px #3b82f6,
+            0 0 20px #3b82f6;
+    }
+
+    to {
+        text-shadow:
+            0 0 20px #60a5fa,
+            0 0 40px #60a5fa;
+    }
+}
+
+/* ===== Artist ===== */
+
+h4 {
+    color: #cbd5e1;
+
+    letter-spacing: 2px;
+}
+
+/* ===== Audio Player ===== */
+
+audio {
+    margin: 25px 0;
+
+    width: 350px;
+
+    border-radius: 20px;
+
+    transition: 0.4s;
+}
+
+audio:hover {
+    transform: scale(1.03);
+}
+
+/* ===== Links ===== */
+
+a {
+    color: #60a5fa;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+a:hover {
+    color: white;
+
+    text-shadow:
+        0 0 10px #60a5fa,
+        0 0 20px #60a5fa;
+}
+
+/* ===== Lyrics Card ===== */
+
+pre {
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(14px);
+
+    padding: 35px;
+
+    border-radius: 30px;
+
+    width: 80%;
+    max-width: 850px;
+
+    margin: auto;
+
+    text-align: left;
+
+    line-height: 1.9;
+
+    white-space: pre-wrap;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(59, 130, 246, 0.2);
+
+    animation: fadeUp 1.5s ease;
+
+    transition: 0.4s;
+}
+
+/* ===== Hover Animation ===== */
+
+pre:hover {
+    transform: translateY(-8px) scale(1.01);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(96, 165, 250, 0.5);
+}
+
+/* ===== Fade Animation ===== */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+/* ===== Divider ===== */
+
+hr {
+    width: 80%;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    margin: 40px auto;
+}
+
+/* ===== Scrollbar ===== */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #60a5fa;
+}

@@ -1,0 +1,248 @@
+/* ============================= */
+/*       AeroSwift Home          */
+/* ============================= */
+
+body {
+
+    margin: 0;
+    padding: 40px;
+
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    color: white;
+    text-align: center;
+
+    background: linear-gradient(-45deg,
+            #2563eb,
+            #1e3a8a,
+            #312e81,
+            #0f172a);
+
+    background-size: 400% 400%;
+
+    animation: gradientMove 12s ease infinite;
+
+    overflow-x: hidden;
+}
+
+/* ===== Animated Background ===== */
+
+@keyframes gradientMove {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* ===== Floating Glow ===== */
+
+body::before,
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    z-index: -1;
+
+    animation: float 8s infinite ease-in-out;
+}
+
+body::before {
+
+    background: #60a5fa;
+
+    top: -100px;
+    left: -100px;
+}
+
+body::after {
+
+    background: #8b5cf6;
+
+    bottom: -100px;
+    right: -100px;
+}
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(30px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* ===== Main Title ===== */
+
+h1 {
+
+    font-size: 4rem;
+
+    margin-top: 40px;
+
+    animation: glow 2s infinite alternate;
+
+    transition: 0.4s;
+}
+
+h1:hover {
+
+    transform: scale(1.05);
+}
+
+@keyframes glow {
+
+    from {
+
+        text-shadow:
+            0 0 10px #60a5fa,
+            0 0 20px #60a5fa;
+    }
+
+    to {
+
+        text-shadow:
+            0 0 20px #93c5fd,
+            0 0 40px #93c5fd;
+    }
+}
+
+/* ===== Description Card ===== */
+
+h4 {
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    backdrop-filter: blur(14px);
+
+    width: 80%;
+    max-width: 900px;
+
+    margin: 30px auto;
+
+    padding: 30px;
+
+    border-radius: 30px;
+
+    line-height: 1.8;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.4);
+
+    animation: fadeUp 1.5s ease;
+}
+
+/* ===== Fade Animation ===== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Links ===== */
+
+a {
+
+    display: inline-block;
+
+    margin-top: 20px;
+
+    padding: 14px 25px;
+
+    border-radius: 15px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    backdrop-filter: blur(10px);
+
+    transition: 0.4s;
+}
+
+a:hover {
+
+    transform: translateY(-5px) scale(1.05);
+
+    background: rgba(96, 165, 250, 0.25);
+
+    box-shadow:
+        0 0 20px rgba(96, 165, 250, 0.5);
+}
+
+/* ===== Divider ===== */
+
+hr {
+
+    width: 70%;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    margin: 30px auto;
+}
+
+/* ===== Scrollbar ===== */
+
+::-webkit-scrollbar {
+
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+
+    background: #111827;
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #60a5fa;
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #93c5fd;
+}
